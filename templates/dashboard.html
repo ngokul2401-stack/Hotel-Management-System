@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+<link rel="stylesheet" href="c:\Users\HS\Desktop\Hotel Mangement\static\style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h3>Hotel Management</h3>
+  <a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>Rooms</h2>
+<table>
+<tr>
+<th>No</th><th>Type</th><th>Price</th><th>Status</th><th>Action</th>
+</tr>
+{% for r in rooms %}
+<tr>
+<td>{{r[0]}}</td>
+<td>{{r[1]}}</td>
+<td>{{r[2]}}</td>
+<td class="{{ 'status-available' if r[3]=='Available' else 'status-booked' }}">{{r[3]}}</td>
+<td>
+<a href="/bill/{{r[0]}}">Bill</a> |
+<a href="/checkout/{{r[0]}}">Check-out</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="card">
+<h3>Book Room</h3>
+<form method="post" action="/book" onsubmit="return validateBooking()">
+<input id="name" name="name" placeholder="Customer Name">
+<input id="room" name="room" placeholder="Room No">
+<input id="days" name="days" placeholder="Days">
+<div id="error" class="error"></div>
+<button>Book</button>
+</form>
+</div>
+
+</div>
+<script src="c:\Users\HS\Desktop\Hotel Mangement\static\script.js"></script>
+</body>
+</html>
